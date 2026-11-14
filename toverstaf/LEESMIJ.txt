@@ -1,0 +1,24 @@
+TOVERSTAF MET HART + EENHOORN  (totaal 200 mm in elkaar geschroefd)
+
+Bestanden
+  staf.3mf / staf.stl            stok met handvat + schroefdraad (staand printen, staat al goed)
+  hart_A.3mf  /  hart_B.3mf      hartdelen: 1 object met 2 onderdelen (basis + eenhoorn)
+  hart_*_basis.stl, hart_*_eenhoorn.stl   dezelfde onderdelen als losse STL's
+  wand.py, trace.py, eenhoorn_bron.png   bron (Python + manifold3d) als je maten wilt aanpassen
+
+Printen
+  * Hartdelen liggen met de BUITENkant op de plaat -> textuur van je effect-plaat komt buiten.
+  * Eenhoorn = lijntekening, lijnen 1,1 mm breed (2 lijnen met 0,4 mm nozzle), 0,4 mm diep = 2 lagen van 0,2 mm.
+    Alleen 1 laag kleur? Zet INLAY = 0.2 in wand.py. Lijndikte/grootte: U_LINE / U_H in wand.py.
+    In Bambu/Orca: open hart_A.3mf -> object heeft 2 onderdelen -> geef 'hart_A_eenhoorn' filament 2 (wit).
+    Losse STL's? Selecteer basis + eenhoorn tegelijk bij importeren en kies "als één object met meerdere onderdelen".
+  * Geen support nodig (schroefdraad zit als open goot in het splitvlak, nek heeft 45 graden flanken).
+  * Staf: bijv. 5 wanden, 15% gyroid. Rechtop printen.
+
+In elkaar zetten
+  * Hart A heeft 3 klikpennen (Ø5 met klikrand), hart B de gaten. Even droog passen, dan een druppel lijm
+    op het vlak (niet in de schroefdraad!) en in elkaar drukken; vastklemmen tot de lijm hard is.
+  * Daarna de staf erin draaien tot de schouders tegen elkaar zitten. Wil je dat hij er nooit meer af gaat:
+    druppel lijm op de draad.
+
+Maten: hart 72 x 77 mm (incl. nek), 20 mm dik, randen 1,2 mm afgeschuind; handvat Ø18-26 mm.
