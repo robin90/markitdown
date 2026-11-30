@@ -5,7 +5,7 @@
 //   "A"        voetstuk (gaat in de houder)           1x
 //   "B"        tussenstuk (schuin én horizontaal)     3x (of meer voor langere mast)
 //   "D"        45°-bocht                               1x
-//   "F"        eindkap met gat voor M6-oogbout         1x
+//   "F"        eindkap: M6-oogbout in ruthex-inzetmoer         1x
 //   "assembly" overzicht (niet printen)
 // STL's van A/B/D/F staan al in printoriëntatie.
 
@@ -23,10 +23,10 @@ seg       = 220;    // lichaamslengte A en B (totaal met pen = 250)
 pin       = 5.3;    // dwarsgat voor M5-bout
 pin_pos   = 15;     // positie dwarsgat vanaf mof-opening / pen-voet
 arm       = 70;     // armlengte bocht vanaf hoekpunt
-bore_stop = 8;      // alu-buizen stoppen 8 mm voor het hoekpunt
+bore_stop = 8;      // buizen stoppen 8 mm voor het hoekpunt
 cap_body  = 55;     // lengte eindkap voorbij de mof
 eye_pos   = 20;     // positie oogbout voorbij de mof
-cap_bore  = 45;     // alu loopt nog 45 mm door in de kap
+cap_bore  = 45;     // buis loopt nog 45 mm door in de kap
 n_diag    = 2;      // aantal B-stukken in het schuine deel
 n_hor     = 1;      // aantal B-stukken in het horizontale deel
 
@@ -98,10 +98,10 @@ module part_F() difference() {
     }
     socket_cut();
     translate([0,0,-1]) cylinder(d=bore, h=jl+cap_bore+1);
-    // oogbout: lokaal X = verticaal in gebruik, moer bovenop (-X)
+    // oogbout: lokaal X = verticaal in gebruik; bovenop (-X) een ruthex M6-inzetmoer (gat Ø8,0)
     translate([0,0,jl+eye_pos]) rotate([0,90,0]) {
         cylinder(d=6.5, h=OD+4, center=true, $fn=32);
-        translate([0,0,-OD/2-1]) cylinder(d=11.8, h=7, $fn=6); // M6-moer 10 SW, 6 mm verzonken
+        translate([0,0,-OD/2-1]) cylinder(d=8.0, h=(OD-bore)/2+1, $fn=48);
     }
 }
 
