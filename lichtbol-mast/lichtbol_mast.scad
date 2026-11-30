@@ -30,14 +30,17 @@ eye_pos   = 20;     // positie oogbout voorbij de mof
 cap_bore  = 45;     // buis loopt nog 45 mm door in de kap
 n_diag    = 2;      // aantal B-stukken in het schuine deel
 n_hor     = 1;      // aantal B-stukken in het horizontale deel
-cable_d   = 5;      // dikte snoer (meten!) — klikgoot aan de onderkant
+cable_w   = 3.0;    // plat snoer: breedte (2 aders naast elkaar)
+cable_t   = 1.3;    // plat snoer: dikte
 exit_A    = 20;     // snoer komt eruit zoveel mm boven de kraag/houder
 
-/* snoergoot: rond kanaal met smallere opening, snoer klik je er van buiten in */
-gd   = cable_d + 0.4;            // kanaal
-gsw  = cable_d * 0.8;            // opening (smaller dan snoer = klemt)
-g_rc = bore/2 + 1.2 + gd/2;      // hart kanaal vanaf as
-assert(g_rc + gd/2 + 0.8 <= OD/2, "snoer te dik voor deze OD: verhoog OD");
+/* snoergoot (T-sleuf): snoer ligt plat in een kamer achter een smallere opening.
+   Inleggen: snoer tussen de aders iets dubbelvouwen, erin drukken, veert plat. */
+gw   = cable_w + 0.4;            // breedte kamer
+gdp  = cable_t + 0.5;            // diepte kamer
+glip = 1.2;                      // lip tussen kamer en buitenkant
+gsw  = 2.0;                      // opening (smaller dan snoerbreedte)
+g_r0 = OD/2 - glip - gdp;        // binnenkant kamer vanaf as
 
 $fn = 96;
 eps = 0.01;
@@ -56,20 +59,11 @@ module socket_cut() {
 
 // goot langs lokale +X van z0 tot z1
 module groove(z0, z1) {
-    translate([g_rc,0,z0]) cylinder(d=gd, h=z1-z0, $fn=32);
-    translate([g_rc,-gsw/2,z0]) cube([OD/2-g_rc+2, gsw, z1-z0]);
+    translate([g_r0,-gw/2,z0])  cube([gdp, gw, z1-z0]);
+    translate([g_r0,-gsw/2,z0]) cube([OD/2-g_r0+2, gsw, z1-z0]);
 }
-// schuine uitgang: kanaal loopt van (z_in, binnen) naar (z_out, buiten)
-module groove_exit(z_in, z_out) {
-    hull() {
-        translate([g_rc,0,z_in]) sphere(d=gd, $fn=32);
-        translate([OD/2+gd/2,0,z_out]) sphere(d=gd, $fn=32);
-    }
-    hull() { // opening ook over de uitgang: snoer overal inklikbaar, nergens rijgen
-        translate([g_rc,-gsw/2,z_in]) cube([OD/2-g_rc+2, gsw, eps]);
-        translate([OD/2,-gsw/2,z_out]) cube([2, gsw, eps]);
-    }
-}
+// uitgang: over z_lo..z_hi is de goot over de volle breedte open
+module groove_exit(z_lo, z_hi) translate([g_r0,-gw/2,z_lo]) cube([OD/2-g_r0+2, gw, z_hi-z_lo]);
 
 /* ---------- A: voetstuk ---------- */
 module part_A() difference() {
@@ -82,7 +76,7 @@ module part_A() difference() {
     translate([0,0,-1]) cylinder(d=bore, h=seg+jl+2);
     pin_hole(seg+pin_pos);
     groove(insert_len+exit_A, seg+jl+1);
-    groove_exit(insert_len+exit_A, insert_len+6);
+    groove_exit(insert_len+exit_A-12, insert_len+exit_A+2);
 }
 
 /* ---------- B: tussenstuk ---------- */
@@ -108,12 +102,12 @@ module part_D_use() difference() {
         translate([0,0,bore_stop]) cylinder(d=bore, h=arm);
         translate([0,0,arm]) mirror([0,0,1]) socket_cut();
         pin_hole(arm-pin_pos);
-        mirror([1,0,0]) groove(g_rc*tan(22.5), arm+1);   // goot aan binnenbocht
+        mirror([1,0,0]) groove((g_r0+gdp/2)*tan(22.5), arm+1);   // goot aan binnenbocht
     }
     rotate([0,th_hor,0]) {
         translate([0,0,bore_stop]) cylinder(d=bore, h=arm+jl+1);
         pin_hole(arm+pin_pos);
-        groove(g_rc*tan(22.5), arm+jl+1);
+        groove((g_r0+gdp/2)*tan(22.5), arm+jl+1);
     }
 }
 module part_D_print() {
@@ -129,8 +123,8 @@ module part_F() difference() {
     }
     socket_cut();
     translate([0,0,-1]) cylinder(d=bore, h=jl+cap_bore+1);
-    groove(-1, jl-4);                 // snoer komt er vlak voor de oogbout uit
-    groove_exit(jl-4, jl+8);
+    groove(-1, jl);                   // snoer komt er vlak voor de oogbout uit
+    groove_exit(jl-10, jl+2);
     // oogbout: lokaal X = verticaal in gebruik; bovenop (-X) een ruthex M6-inzetmoer (gat Ø8,0)
     translate([0,0,jl+eye_pos]) rotate([0,90,0]) {
         cylinder(d=6.5, h=OD+4, center=true, $fn=32);

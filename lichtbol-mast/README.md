@@ -33,9 +33,10 @@ Kanaal = 22,6 mm. Meet je buizen: is een buis dunner (bv. 21,3 mm gasbuis), pas 
 5. A in de houder; de kraag op 135 mm is de aanslag.
 
 ## Snoer wegwerken
-Aan de onderkant loopt over de hele mast een klikgoot (A → B → B → D → B → F). Het snoer van de bol gaat vlak voor de oogbout de kap in, loopt door de goot en komt 20 mm boven de kraag (net boven de metalen houder) naar buiten. De opening is smaller dan het snoer, dus het snoer klikt erin; rijgen is nergens nodig, de stekker blijft buiten.
-Bij montage: zorg dat de dwarsgaten van alle delen horizontaal liggen, dan zitten de goten vanzelf in één lijn aan de onderkant.
-Snoerdikte instellen: `cable_d` (nu 5 mm). Klemt het te hard/te los: `gsw` (breedte opening) aanpassen.
+Plat snoer (2 aders, 1,3 × 3 mm). Aan de onderkant loopt over de hele mast een T-sleuf (A → B → B → D → B → F): een kamer van 3,4 mm breed achter een opening van 2 mm. Vouw het snoer tussen de aders iets dubbel, druk het erin; het veert plat en valt er niet meer uit. Rijgen is nergens nodig, de stekker blijft buiten.
+Het snoer gaat vlak voor de oogbout de kap in en komt 20 mm boven de kraag (net boven de metalen houder) naar buiten.
+Bij montage: alle dwarsgaten horizontaal, dan liggen de sleuven vanzelf in één lijn aan de onderkant.
+Instelbaar: `cable_w`, `cable_t`, `gsw` (breedte opening).
 
 ## Langer maken
 Extra B-stuk erbij (+220 mm per stuk) en de buis 220 mm langer. In `lichtbol_mast.scad`: `n_diag` / `n_hor` aanpassen om het overzicht te controleren. Pasvorm te krap? `bore` (kanaal voor de buis) of `sock_id` (mof) iets groter.
