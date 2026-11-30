@@ -1,5 +1,5 @@
 // Lichtbol-mast voor vlaggenhouder (Ø32 mm, 135 mm diep)
-// PETG, Bambu Lab P1S. Kern: aluminium buis Ø20 mm (aanbevolen).
+// PETG, Bambu Lab P1S. Kern: koperen buis Ø22 (schuin) + stalen buis Ø22 (horizontaal).
 //
 // Kies onderdeel via:  openscad -D 'part="B"' -o B.stl lichtbol_mast.scad
 //   "A"        voetstuk (gaat in de houder)           1x
@@ -12,12 +12,12 @@
 part = "assembly";
 
 /* ---------- maten (mm) ---------- */
-OD        = 36;     // buitendiameter mast
+OD        = 38;     // buitendiameter mast
 OD_in     = 31.6;   // diameter van het stuk in de houder (gat = 32)
 insert_len= 135;    // insteekdiepte in houder
-bore      = 20.6;   // kanaal voor alu-buis Ø20 (bij krappe pasvorm: 20.8)
-spig_od   = 28.6;   // insteekpen
-sock_id   = 29.2;   // mof (pen + 0.6 speling)
+bore      = 22.6;   // kanaal voor koper/staal Ø22 (bij krappe pasvorm: 22.8)
+spig_od   = 30.6;   // insteekpen
+sock_id   = 31.2;   // mof (pen + 0.6 speling)
 jl        = 30;     // lengte pen / diepte mof
 seg       = 220;    // lichaamslengte A en B (totaal met pen = 250)
 pin       = 5.3;    // dwarsgat voor M5-bout

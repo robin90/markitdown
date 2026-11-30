@@ -16,18 +16,20 @@ Mast voor een vlaggenhouder met gat Ø32 mm / 135 mm diep. Gaat 45° omhoog, bui
 PETG, 0,2 mm laag, 5 wanden, 30 % gyroid, brim 5 mm (hoge smalle delen). Geen support nodig.
 
 ## Kopen
-- Aluminium ronde buis Ø20 × 1,5 (of 2) mm: **1× 720 mm** (schuin) en **1× 355 mm** (horizontaal)
-- 6× M5 × 45 bout + borgmoer
-- 1× RVS oogbout M6 (draad ≥ 40 mm) + M6-moer, karabijn of S-haak
+- Koperen buis Ø22 mm: **720 mm** (schuin)
+- Stalen buis Ø22 mm: **355 mm** (horizontaal)
+- 6× M5 × 50 bout + borgmoer
+- 1× RVS oogbout M6 (draad ≥ 45 mm) + M6-moer, karabijn of S-haak
 
-De alu-kern is nodig: met alleen PETG zakt de mast onder 1,23 kg op ~75 cm uitval enkele centimeters door en kruipt PETG in de zon verder weg. Met de kern is dat ~1–2 cm.
+De metalen kern is nodig: met alleen PETG zakt de mast onder 1,23 kg op ~75 cm uitval enkele centimeters door en kruipt PETG in de zon verder weg. Met koper/staal is dat ~1 cm.
+Kanaal = 22,6 mm. Meet je buizen: is een buis dunner (bv. 21,3 mm gasbuis), pas `bore` aan.
 
 ## Monteren
-1. Schuif A, B, B over de lange alu-buis (pen omhoog, mof omlaag: water loopt over de naden). Buis eindigt onderaan gelijk met A.
-2. Zet D erop (mof over de pen van de bovenste B), dan de korte buis in de horizontale arm, daarover B en F.
-3. Boor de alu-buis door de dwarsgaten heen (5 mm, de print is je boormal) en zet de M5-bouten erin. Alle dwarsgaten liggen horizontaal.
-4. Boor de alu door het gat in F (6,5 mm), oogbout van onder, moer boven in de verzinking.
+1. Schuif A, B, B over de koperen buis (pen omhoog, mof omlaag: water loopt over de naden). Buis eindigt onderaan gelijk met A.
+2. Zet D erop (mof over de pen van de bovenste B), dan de stalen buis in de horizontale arm, daarover B en F.
+3. Boor de buis door de dwarsgaten heen (5 mm, de print is je boormal) en zet de M5-bouten erin. Alle dwarsgaten liggen horizontaal.
+4. Boor de stalen buis door het gat in F (6,5 mm), oogbout van onder, moer boven in de verzinking.
 5. A in de houder; de kraag op 135 mm is de aanslag.
 
 ## Langer maken
-Extra B-stuk erbij (+220 mm per stuk) en de alu-buis 220 mm langer. In `lichtbol_mast.scad`: `n_diag` / `n_hor` aanpassen om het overzicht te controleren. Pasvorm te krap? `bore` (alu-kanaal) of `sock_id` (mof) iets groter.
+Extra B-stuk erbij (+220 mm per stuk) en de buis 220 mm langer. In `lichtbol_mast.scad`: `n_diag` / `n_hor` aanpassen om het overzicht te controleren. Pasvorm te krap? `bore` (kanaal voor de buis) of `sock_id` (mof) iets groter.
