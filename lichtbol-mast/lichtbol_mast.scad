@@ -125,6 +125,7 @@ module part_F() difference() {
     translate([0,0,-1]) cylinder(d=bore, h=jl+cap_bore+1);
     groove(-1, jl);                   // snoer komt er vlak voor de oogbout uit
     groove_exit(jl-10, jl+2);
+    pin_hole(pin_pos);                // M5-bout dwars, zoals bij de andere verbindingen
     // oogbout: lokaal X = verticaal in gebruik; bovenop (-X) een ruthex M6-inzetmoer (gat Ø8,0)
     translate([0,0,jl+eye_pos]) rotate([0,90,0]) {
         cylinder(d=6.5, h=OD+4, center=true, $fn=32);

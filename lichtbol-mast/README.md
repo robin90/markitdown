@@ -18,7 +18,7 @@ PETG, 0,2 mm laag, 5 wanden, 30 % gyroid, brim 5 mm (hoge smalle delen). Geen su
 ## Kopen
 - Koperen buis Ø22 mm: **720 mm** (schuin)
 - Stalen buis Ø22 mm: **355 mm** (horizontaal)
-- 6× M5 × 50 bout + borgmoer
+- 7× M5 × 50 bout + borgmoer
 - 1× RVS oogbout M6 (draad ≥ 40 mm), karabijn of S-haak
 - 1× ruthex M6 inzetmoer (RX-M6x6.8) in de bovenkant van F
 
@@ -29,7 +29,7 @@ Kanaal = 22,6 mm. Meet je buizen: is een buis dunner (bv. 21,3 mm gasbuis), pas 
 1. Schuif A, B, B over de koperen buis (pen omhoog, mof omlaag: water loopt over de naden). Buis eindigt onderaan gelijk met A.
 2. Zet D erop (mof over de pen van de bovenste B), dan de stalen buis in de horizontale arm, daarover B en F.
 3. Boor de buis door de dwarsgaten heen (5 mm, de print is je boormal) en zet de M5-bouten erin. Alle dwarsgaten liggen horizontaal.
-4. Smelt de inzetmoer met de soldeerbout in het Ø8-gat bovenop F (vóór montage). Schuif F op, boor de stalen buis door het gat (6,5 mm) en draai de oogbout van onder door de buis in de inzetmoer.
+4. Smelt de inzetmoer met de soldeerbout in het Ø8-gat bovenop F (vóór montage). Schuif F op de laatste B (inzetmoer boven, snoergoot onder), zet hem vast met een M5-bout dwars door F, de pen en de buis, boor de stalen buis door het verticale gat (6,5 mm) en draai de oogbout van onder door de buis in de inzetmoer.
 5. A in de houder; de kraag op 135 mm is de aanslag.
 
 ## Snoer wegwerken
